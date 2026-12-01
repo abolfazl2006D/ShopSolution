@@ -1,0 +1,37 @@
+﻿@model Shop.Web.Models.ProductVm
+
+<div class="product-card">
+    <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">
+        @if (!string.IsNullOrEmpty(Model.MainImagePath))
+        {
+            <img src="@Model.MainImagePath" alt="@Model.Name" />
+        }
+        else
+        {
+            <div class="img-placeholder" style="height:200px;"><i class="bi bi-image"></i></div>
+        }
+    </a>
+    <div class="card-body">
+        <div class="text-muted small mb-1">@Model.CategoryName</div>
+        <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id" class="text-dark">
+            <div class="card-title">@Model.Name</div>
+        </a>
+        <div class="mt-2">
+            @if (Model.HasDiscount)
+            {
+                <span class="badge-discount ms-1">
+                    @(Math.Round((Model.Price - Model.DiscountPrice!.Value) * 100 / Model.Price))%-
+                </span>
+                <span class="old-price">@Model.Price.ToString("N0")</span>
+            }
+            <div class="price mt-1">@Model.FinalPrice.ToString("N0") تومان</div>
+        </div>
+        <form asp-controller="Cart" asp-action="Add" method="post" class="mt-2">
+            <input type="hidden" name="productId" value="@Model.Id" />
+            <button class="btn btn-primary btn-sm w-100" @(Model.Stock <= 0 ? "disabled" : "")>
+                <i class="bi bi-cart-plus"></i>
+                @(Model.Stock > 0 ? "افزودن به سبد" : "ناموجود")
+            </button>
+        </form>
+    </div>
+</div>

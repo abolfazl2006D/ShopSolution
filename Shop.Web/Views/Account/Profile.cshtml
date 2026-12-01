@@ -1,0 +1,57 @@
+﻿@model Shop.Web.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "پروفایل من";
+}
+
+<h3 class="mb-4">پروفایل من</h3>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white"><h6 class="mb-0">اطلاعات حساب کاربری</h6></div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">نام و نام خانوادگی</label>
+                        <p class="fw-semibold mb-0">@(string.IsNullOrEmpty(Model.FullName) ? "—" : Model.FullName)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">ایمیل</label>
+                        <p class="fw-semibold mb-0" dir="ltr">@Model.Email</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">شماره تماس</label>
+                        <p class="fw-semibold mb-0" dir="ltr">@(string.IsNullOrEmpty(Model.PhoneNumber) ? "—" : Model.PhoneNumber)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">تاریخ عضویت</label>
+                        <p class="fw-semibold mb-0">@Model.RegisteredAt.ToString("yyyy/MM/dd")</p>
+                    </div>
+                </div>
+                <hr />
+                <a asp-action="ChangePassword" class="btn btn-outline-primary">
+                    <i class="bi bi-key"></i> تغییر رمز عبور
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center mb-3">
+            <div class="card-body">
+                <i class="bi bi-wallet2 fs-1 text-success"></i>
+                <h4 class="mt-2 mb-0 text-success">@Model.WalletBalance.ToString("N0")</h4>
+                <p class="text-muted small mb-0">تومان موجودی کیف پول</p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="bi bi-bag-check fs-1 text-primary"></i>
+                <h3 class="mt-2 mb-0">@Model.OrderCount</h3>
+                <p class="text-muted small">سفارش ثبت‌شده</p>
+                <a asp-controller="Orders" asp-action="History" class="btn btn-sm btn-primary w-100">مشاهده سفارش‌ها</a>
+            </div>
+        </div>
+    </div>
+</div>

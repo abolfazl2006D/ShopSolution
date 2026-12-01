@@ -1,0 +1,83 @@
+﻿@model Shop.Domain.Entities.Order
+@{
+    ViewData["Title"] = $"سفارش {Model.OrderNumber}";
+}
+
+<h3 class="mb-4">جزئیات سفارش</h3>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>شماره سفارش:</strong> <span dir="ltr">@Model.OrderNumber</span></p>
+                <p><strong>تاریخ:</strong> @Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</p>
+                <p><strong>گیرنده:</strong> @Model.ReceiverName</p>
+                <p><strong>تلفن:</strong> <span dir="ltr">@Model.ReceiverPhone</span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>استان:</strong> @Model.Province</p>
+                <p><strong>شهر:</strong> @Model.City</p>
+                <p><strong>آدرس:</strong> @Model.AddressLine</p>
+                <p><strong>کد پستی:</strong> <span dir="ltr">@Model.PostalCode</span></p>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Note))
+        {
+            <p><strong>توضیحات:</strong> @Model.Note</p>
+        }
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>محصول</th>
+                    <th>قیمت واحد</th>
+                    <th>تعداد</th>
+                    <th>جمع</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var i in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                @if (!string.IsNullOrEmpty(i.ImagePath))
+                                {
+                                    <img src="@i.ImagePath" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" />
+                                }
+                                else
+                                {
+                                    <div class="img-placeholder rounded" style="width:50px;height:50px;font-size:1rem;"><i class="bi bi-image"></i></div>
+                                }
+                                <span>@i.ProductName</span>
+                            </div>
+                        </td>
+                        <td>@i.UnitPrice.ToString("N0")</td>
+                        <td>@i.Quantity</td>
+                        <td>@i.LineTotal.ToString("N0")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot class="table-light">
+                <tr>
+                    <td colspan="3" class="text-start">جمع کل:</td>
+                    <td>@Model.SubTotal.ToString("N0")</td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="text-start">هزینه ارسال:</td>
+                    <td>@(Model.ShippingCost == 0 ? "رایگان" : Model.ShippingCost.ToString("N0"))</td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="text-start fw-bold">مبلغ نهایی:</td>
+                    <td class="fw-bold text-success">@Model.Total.ToString("N0")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<a asp-action="History" class="btn btn-light mt-3"><i class="bi bi-arrow-right"></i> بازگشت به لیست سفارشات</a>

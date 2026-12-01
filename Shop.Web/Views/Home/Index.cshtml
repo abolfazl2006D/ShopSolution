@@ -1,0 +1,74 @@
+﻿@model Shop.Web.Models.HomeViewModel
+@{
+    ViewData["Title"] = "خانه";
+}
+
+<!-- Hero -->
+<section class="p-5 mb-4 rounded-4 text-white"
+         style="background: linear-gradient(135deg,#0d6efd,#6610f2);">
+    <div class="container">
+        <h1 class="fw-bold mb-2">به فروشگاه محمدی خوش آمدید</h1>
+        <p class="mb-3">بهترین محصولات با بهترین قیمت — ارسال سریع به سراسر کشور</p>
+        <a class="btn btn-light" asp-controller="Products" asp-action="Index">
+            مشاهده محصولات <i class="bi bi-arrow-left"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Categories -->
+@if (Model.Categories.Any())
+{
+    <section class="mb-5">
+        <h4 class="mb-3">دسته‌بندی‌ها</h4>
+        <div class="row g-3">
+            @foreach (var cat in Model.Categories)
+            {
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@cat.Id"
+                       class="d-block text-center bg-white rounded-3 p-3 border h-100">
+                        <div class="fs-2 text-primary mb-2"><i class="bi bi-grid"></i></div>
+                        <div class="small">@cat.Name</div>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<!-- Featured -->
+@if (Model.FeaturedProducts.Any())
+{
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">پیشنهاد ویژه</h4>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-sm btn-outline-primary">همه</a>
+        </div>
+        <div class="row g-3">
+            @foreach (var p in Model.FeaturedProducts)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<!-- Newest -->
+@if (Model.NewestProducts.Any())
+{
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">جدیدترین محصولات</h4>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-sm btn-outline-primary">همه</a>
+        </div>
+        <div class="row g-3">
+            @foreach (var p in Model.NewestProducts)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+    </section>
+}

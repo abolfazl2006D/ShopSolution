@@ -1,0 +1,48 @@
+﻿@model Shop.Web.Areas.Admin.Models.OrderListViewModel
+@{
+    ViewData["Title"] = "مدیریت سفارشات";
+}
+
+<h4 class="mb-3">لیست سفارشات</h4>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table mb-0 align-middle text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>شماره سفارش</th>
+                    <th>کاربر</th>
+                    <th>گیرنده</th>
+                    <th>تعداد</th>
+                    <th>مبلغ</th>
+                    <th>وضعیت</th>
+                    <th>تاریخ</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Orders.Any())
+                {
+                    <tr><td colspan="8" class="py-4 text-muted">هیچ سفارشی ثبت نشده.</td></tr>
+                }
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td dir="ltr">@o.OrderNumber</td>
+                        <td>@o.UserName</td>
+                        <td>@o.ReceiverName</td>
+                        <td>@o.ItemCount</td>
+                        <td>@o.Total.ToString("N0")</td>
+                        <td><span class="badge @o.StatusCss">@o.StatusText</span></td>
+                        <td class="small">@o.CreatedAt.ToString("MM/dd HH:mm")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@o.Id" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+﻿@model List<Shop.Domain.Entities.Product>
+@{
+    ViewData["Title"] = "مدیریت محصولات";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">لیست محصولات</h4>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> محصول جدید</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 text-center align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>تصویر</th>
+                    <th>نام محصول</th>
+                    <th>دسته‌بندی</th>
+                    <th>قیمت</th>
+                    <th>موجودی</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if(!Model.Any()) { <tr><td colspan="7" class="py-4 text-muted">هیچ محصولی یافت نشد.</td></tr> }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if(!string.IsNullOrEmpty(item.MainImagePath))
+                            {
+                                <img src="@item.MainImagePath" style="width:50px; height:50px; object-fit:cover; border-radius:5px;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted"><i class="bi bi-image fs-4"></i></span>
+                            }
+                        </td>
+                        <td>@item.Name</td>
+                        <td>@item.Category?.Name</td>
+                        <td>@item.Price.ToString("N0")</td>
+                        <td>@item.Stock</td>
+                        <td>
+                            @if(item.IsActive) { <span class="badge bg-success">فعال</span> }
+                            else { <span class="badge bg-danger">غیرفعال</span> }
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('آیا مطمئن هستید؟');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

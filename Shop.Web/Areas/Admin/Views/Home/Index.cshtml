@@ -1,0 +1,206 @@
+﻿@model Shop.Web.Areas.Admin.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "داشبورد";
+}
+
+<div class="alert alert-primary d-flex align-items-center">
+    <i class="bi bi-emoji-smile fs-3 me-3"></i>
+    <div>
+        <h5 class="mb-1">سلام @User.Identity?.Name عزیز!</h5>
+        <p class="mb-0 small">آمار لحظه‌ای فروشگاه شما در این پنل قابل مشاهده است.</p>
+    </div>
+</div>
+
+<!-- ۱.  آمار فروش -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center bg-white">
+            <div class="card-body">
+                <i class="bi bi-calendar-day fs-2 text-primary"></i>
+                <h4 class="mt-2 mb-0">@Model.SalesToday.ToString("N0")</h4>
+                <p class="text-muted small mb-0">فروش امروز (تومان)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center bg-white">
+            <div class="card-body">
+                <i class="bi bi-calendar-month fs-2 text-success"></i>
+                <h4 class="mt-2 mb-0">@Model.SalesThisMonth.ToString("N0")</h4>
+                <p class="text-muted small mb-0">فروش این ماه (تومان)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center bg-white">
+            <div class="card-body">
+                <i class="bi bi-calendar-range fs-2 text-warning"></i>
+                <h4 class="mt-2 mb-0">@Model.SalesThisYear.ToString("N0")</h4>
+                <p class="text-muted small mb-0">فروش امسال (تومان)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center bg-white">
+            <div class="card-body">
+                <i class="bi bi-cash-stack fs-2 text-danger"></i>
+                <h4 class="mt-2 mb-0">@Model.TotalSales.ToString("N0")</h4>
+                <p class="text-muted small mb-0">کل فروش (تومان)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ۲.  موجودیت‌ها -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="bi bi-box fs-2 text-primary"></i>
+                <h3 class="mt-2 mb-0">@Model.ProductsCount</h3>
+                <p class="text-muted small mb-0">محصولات</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="bi bi-cart-check fs-2 text-warning"></i>
+                <h3 class="mt-2 mb-0">@Model.OrdersCount</h3>
+                <p class="text-muted small mb-0">کل سفارشات</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="bi bi-people fs-2 text-info"></i>
+                <h3 class="mt-2 mb-0">@Model.UsersCount</h3>
+                <p class="text-muted small mb-0">کل کاربران</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="bi bi-person-plus fs-2 text-success"></i>
+                <h3 class="mt-2 mb-0">@Model.NewUsersThisMonth</h3>
+                <p class="text-muted small mb-0">کاربر جدید (این ماه)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--  نمودارها -->
+<div class="row g-3 mb-4">
+    <!-- نمودار فروش    -->
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0"><i class="bi bi-bar-chart-fill text-primary"></i> فروش ۷ روز گذشته</h6></div>
+            <div class="card-body">
+                <canvas id="salesChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!--  کاربران جدید -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0"><i class="bi bi-pie-chart-fill text-success"></i> کاربران جدید</h6></div>
+            <div class="card-body d-flex justify-content-center align-items-center">
+                <div style="max-width: 200px;">
+                    <canvas id="usersChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ۴. آخرین سفارشات -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0">آخرین سفارشات</h6>
+        <a asp-action="Index" asp-controller="Orders" class="btn btn-sm btn-outline-primary">مشاهده همه</a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table mb-0 align-middle text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>شماره سفارش</th>
+                    <th>کاربر</th>
+                    <th>مبلغ کل</th>
+                    <th>وضعیت</th>
+                    <th>تاریخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.RecentOrders.Any())
+                {
+                    <tr><td colspan="5" class="py-4 text-muted">هنوز سفارشی ثبت نشده است.</td></tr>
+                }
+                @foreach (var o in Model.RecentOrders)
+                {
+                    <tr>
+                        <td dir="ltr"><a asp-action="Details" asp-controller="Orders" asp-route-id="@o.Id">@o.OrderNumber</a></td>
+                        <td>@o.UserName</td>
+                        <td>@o.Total.ToString("N0")</td>
+                        <td><span class="badge @o.StatusCss">@o.StatusText</span></td>
+                        <td class="small">@o.CreatedAt.ToString("MM/dd HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        // نمودار فروش 
+        const salesCtx = document.getElementById('salesChart').getContext('2d');
+        new Chart(salesCtx, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Last7DaysLabels)),
+                datasets: [{
+                    label: 'فروش (تومان)',
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Last7DaysSales)),
+                    backgroundColor: 'rgba(13, 110, 253, 0.7)',
+                    borderColor: 'rgba(13, 110, 253, 1)',
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        //  کاربران جدید 
+        const usersCtx = document.getElementById('usersChart').getContext('2d');
+        new Chart(usersCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['امروز', 'این هفته', 'این ماه'],
+                datasets: [{
+                    data: [@Model.NewUsersToday, @Model.NewUsersThisWeek, @Model.NewUsersThisMonth],
+                    backgroundColor: [
+                        'rgba(25, 135, 84, 0.8)',
+                        'rgba(13, 202, 240, 0.8)',
+                        'rgba(13, 110, 253, 0.8)'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '65%',
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }
+            }
+        });
+    </script>
+}
